@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CloudVault • Personal storage</title
+  ><link rel="stylesheet" href="/static/style.css" />
+  <body>
+    <section id="welcome">
+      <div class="cover">
+        <div class="brand">◈ CloudVault 4</div>
+        <svg viewBox="0 0 480 275" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x2=".9" y2=".8">
+              <stop stop-color="#fff" />
+              <stop offset="1" stop-color="#9af2cb" />
+            </linearGradient>
+            <g id="tile">
+              <path
+                d="M90 80L240 12 390 80V102L240 170 90 102Z"
+                fill="#248979"
+              />
+              <path d="M90 80L240 12 390 80 240 148Z" fill="url(#g)" />
+              <path d="M240 148L390 80V102L240 170Z" fill="#58c9a9" />
+              <circle cx="113" cy="101" r="4" fill="#bcffd2" />
+            </g>
+          </defs>
+          <use href="#tile" y="97" />
+          <use href="#tile" y="49" />
+          <use href="#tile" />
+          <path
+            d="M195 87Q168 70 208 60Q242 32 276 58Q327 63 295 84L245 106Z"
+            fill="#106052"
+          />
+        </svg>
+        <h1>Your files, together.</h1>
+        <p>
+          Search your notes, share a version and pick up interrupted uploads
+          where you left off.
+        </p>
+      </div>
+      <form id="login">
+        <small>PERSONAL WORKSPACE</small>
+        <h2 id="heading">Create your vault</h2>
+        <label
+          >Username<input
+            id="user"
+            required
+            minlength="2"
+            maxlength="64"
+            autocomplete="username" /></label
+        ><label
+          >Password<input
+            id="pass"
+            type="password"
+            required
+            minlength="10"
+            maxlength="256"
+            placeholder="At least 10 characters" /></label
+        ><button id="submit">Create account →</button
+        ><button type="button" class="plain" id="switch">
+          Already registered? Sign in</button
+        ><output id="error"></output>
+      </form>
+    </section>
+    <main hidden>
+      <aside>
+        <div class="brand">◈ CloudVault 4</div>
+        <button id="ask">✧ &nbsp; Ask CloudVault</button><small>LIBRARY</small>
+        <nav></nav>
+        <div class="prefs">
+          <button hidden id="ops">Metrics</button
+          ><button id="security">Security</button
+          ><button id="theme">Dark mode</button>
+        </div>
+        <div class="bottom">
+          <p id="who"></p>
+          <button id="logout">Sign out</button>
+        </div>
+      </aside>
+      <article>
+        <header>
+          <input
+            type="search"
+            id="search"
+            placeholder="Search names, topics or text…"
+            aria-label="Search files"
+          /><button id="upload">＋ Upload files</button
+          ><input hidden type="file" multiple id="picker" />
+        </header>
+        <div class="tools">
+          <h1 id="title"></h1>
+          <select aria-label="Sort" id="sort">
+            <option value="date">Newest first</option>
+            <option value="name">Name A–Z</option>
+            <option value="size">Largest first</option></select
+          ><button id="layout">Grid view</button>
+        </div>
+        <div id="stats"></div>
+        <div id="chart"></div>
+        <div id="drop">
+          Drop files here or <button class="plain" id="browse">browse</button> ·
+          Up to 512 MB each
+        </div>
+        <progress hidden id="progress" max="1"></progress
+        ><output id="status"></output>
+        <div id="rows"></div>
+      </article>
+    </main>
+    <dialog>
+      <button id="close">Close</button>
+      <h2 id="caption"></h2>
+      <div id="details"></div>
+    </dialog>
+    <dialog id="chat" aria-label="Ask CloudVault">
+      <div class="chathead">
+        <div>
+          <small>DOCUMENT ASSISTANT</small>
+          <h2>Ask CloudVault</h2>
+        </div>
+        <button id="newchat">Clear</button
+        ><button id="closechat" aria-label="Close chat">✕</button>
+      </div>
+      <select id="scope" aria-label="Choose document"></select>
+      <div class="modes">
+        <span id="chatstatus"></span>
+        <details>
+          <summary>Offline options</summary>
+          <label
+            ><input type="checkbox" id="semantic" /> MiniLM semantic
+            search</label
+          ><label
+            ><input type="checkbox" id="generate" /> Qwen generated
+            answers</label
+          >
+          <p>
+            Optional. Requires Ollama on this computer. See README.md. If
+            unavailable, answers use excerpts.
+          </p>
+        </details>
+      </div>
+      <div id="suggestions">
+        <div class="spark">✧</div>
+        <h3>What would you like to find?</h3>
+        <p>
+          Ask about a study plan or compare your files. Expand a citation to
+          check the exact text.
+        </p>
+      </div>
+      <div id="conversation" aria-live="polite"></div>
+      <form id="askform">
+        <input
+          id="question"
+          aria-label="Question"
+          placeholder="Ask about your files…"
+          maxlength="500"
+          required
+          autocomplete="off"
+        /><button id="send">Ask ↑</button>
+      </form>
+    </dialog>
+    <dialog id="review">
+      <div class="chathead">
+        <div>
+          <small>OPTIONAL CLOUD ANSWER</small>
+          <h2>Review before sending</h2>
+        </div>
+        <button id="cancelCloud">Cancel</button>
+      </div>
+      <p>
+        Google Gemini will receive your question and checked excerpts. Quotas,
+        charges and data-use terms depend on your Google project. Avoid
+        sensitive content.
+      </p>
+      <strong>Question</strong>
+      <p id="reviewQuestion"></p>
+      <div id="sources"></div>
+      <label
+        >Model ID · auto prefers an available Flash-Lite model<input
+          id="modelID"
+          value="auto"
+          maxlength="77"
+      /></label>
+      <label
+        >Google AI Studio API key<input
+          id="cloudKey"
+          type="password"
+          placeholder="For this request only"
+          autocomplete="off"
+      /></label>
+      <p>
+        CloudVault uses the key for this request and does not save it.
+        <a
+          href="https://aistudio.google.com/apikey"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Get a key ↗</a
+        >
+      </p>
+      <button id="confirmCloud">Send selected excerpts to Gemini</button
+      ><output id="cloudError" role="alert"></output>
+    </dialog>
+    <script src="/static/app.js"></script>
+    <script src="/static/ask.js"></script>
+  </body>
+</html>

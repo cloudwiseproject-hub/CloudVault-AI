@@ -1,0 +1,4 @@
+Week 1 - Learn arrays and strings. Solve two sliding window exercises.
+Week 2 - Implement linked lists and queues.
+Week 3 - Practice graph traversal with BFS and DFS. Trace Dijkstra's algorithm on a weighted graph.
+Week 4 - Study dynamic programming. Compare memoization with tabulation.
