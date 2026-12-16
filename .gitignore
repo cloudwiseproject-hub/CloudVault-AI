@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+vault/
+test-data/
+.env
+.env.*
+*.db
+*.db-*
+*.pyc
+*.log
+*.key
+secret
+*.xlsx
+*.docx
+*.pdf
